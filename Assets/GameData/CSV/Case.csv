@@ -1,0 +1,5 @@
+﻿CaseID,CustomerID,ItemID,AskingPrice,MinimumAcceptablePrice,OpeningLine,DialogueID
+CA001,C001,I001,15000,10000,"祖父から譲られた時計です。
+買い取ってもらえますか？",D001
+CA002,C002,I002,30000,18000,"正規店で買いました。店員は""本物""だと言っていました。",D002
+CA003,C001,I003,10000,7000,この財布もお願いします。,D003

@@ -1,0 +1,4 @@
+﻿ItemID,ProductID,Authenticity,Condition,InspectionPath,DeskSpritePath,TruthNote
+I001,P001,本物,傷あり,Inspection/TestItem,,使用傷があるが本物。
+I002,P001,偽物,美品,Inspection/TestItem02,,外見は美品だが刻印が異なる。
+I003,P002,本物,汚れあり,Inspection/TestItem,,追加商品のテスト用仮画像。
