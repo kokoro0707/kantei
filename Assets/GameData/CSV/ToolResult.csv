@@ -5,3 +5,5 @@ I003,scale,weight_01,重量測定,180 g
 I001,material,material_01,素材分析,ステンレス鋼
 I002,material,material_01,素材分析,亜鉛合金（表面メッキ）
 I003,material,material_01,素材分析,アルミニウム合金
+I001,operation,operation_01,動作検査,正常動作
+I002,operation,operation_01,動作検査,秒針が停止する

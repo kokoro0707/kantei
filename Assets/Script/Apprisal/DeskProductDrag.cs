@@ -13,11 +13,9 @@ public sealed class DeskProductDrag :
     [SerializeField]
     private AppraisalToolController toolController;
 
-
     [Header("重量計")]
     [SerializeField]
     private RectTransform scaleTarget;
-
 
     [Header("素材分析機")]
     [SerializeField]
@@ -26,6 +24,13 @@ public sealed class DeskProductDrag :
     [SerializeField]
     private RectTransform materialTarget;
 
+    [Header("動作検査機")]
+    [SerializeField]
+    private OperationTesterController operationTester;
+
+    [SerializeField]
+    private RectTransform operationTarget;
+
 
     private RectTransform productRect;
 
@@ -33,18 +38,24 @@ public sealed class DeskProductDrag :
 
     private CanvasGroup canvasGroup;
 
-
     private Vector2 originalPosition;
 
     private Vector2 dragStartPosition;
-
 
     private bool originalBlocksRaycasts;
 
     private bool isDragging;
 
-
     private CsvAppraisalCase draggingCase;
+
+
+    // 機材が商品を検査しているか
+    private bool IsToolBusy =>
+        (materialAnalyzer != null &&
+         materialAnalyzer.IsAnalyzing) ||
+
+        (operationTester != null &&
+         operationTester.IsTesting);
 
 
     private void Awake()
@@ -80,9 +91,8 @@ public sealed class DeskProductDrag :
             return;
         }
 
-        // 分析中は再ドラッグを禁止
-        if (materialAnalyzer != null &&
-            materialAnalyzer.IsAnalyzing)
+        // 他の機材が使用中ならドラッグしない
+        if (IsToolBusy)
         {
             eventData.eligibleForClick = false;
 
@@ -112,6 +122,7 @@ public sealed class DeskProductDrag :
 
         canvasGroup.blocksRaycasts = false;
 
+        // ドラッグ後の誤クリック防止
         eventData.eligibleForClick = false;
     }
 
@@ -126,7 +137,9 @@ public sealed class DeskProductDrag :
         if (!isDragging)
             return;
 
-        if (!toolController.CanDragProduct ||
+        if (toolController == null ||
+            !toolController.CanDragProduct ||
+            IsToolBusy ||
             !ReferenceEquals(
                 draggingCase,
                 toolController.CurrentCase))
@@ -166,16 +179,19 @@ public sealed class DeskProductDrag :
         bool canUse =
             toolController != null &&
             toolController.CanDragProduct &&
+            !IsToolBusy &&
             ReferenceEquals(
                 draggingCase,
                 toolController.CurrentCase);
 
+        // 重量計
         bool useScale =
             canUse &&
             IsOverTarget(
                 scaleTarget,
                 eventData);
 
+        // 素材分析機
         bool useMaterial =
             canUse &&
             materialAnalyzer != null &&
@@ -183,7 +199,24 @@ public sealed class DeskProductDrag :
                 materialTarget,
                 eventData);
 
+        // 動作検査機
+        bool useOperation =
+            canUse &&
+            operationTester != null &&
+            IsOverTarget(
+                operationTarget,
+                eventData);
+
+        // 商品を元の位置へ戻す
         RestorePosition();
+
+        // 動作検査機
+        if (useOperation)
+        {
+            operationTester.StartTest();
+
+            return;
+        }
 
         // 素材分析機
         if (useMaterial)
@@ -230,7 +263,7 @@ public sealed class DeskProductDrag :
 
 
     // =========================
-    // 元の位置へ戻す
+    // 元の位置に戻す
     // =========================
 
     private void RestorePosition()

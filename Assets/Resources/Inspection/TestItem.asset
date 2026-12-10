@@ -13,6 +13,26 @@ MonoBehaviour:
   m_Name: TestItem
   m_EditorClassIdentifier: Assembly-CSharp::InspectionItemData
   views:
+  - label: "\u6B63\u9762"
+    sprite: {fileID: 21300000, guid: 2167622ecafaf634f93950133b8fa8ca, type: 3}
+    spots:
+    - evidenceId: scratch_01
+      title: "\u8868\u9762\u306E\u50B7"
+      note: "\u7D30\u3044\u64E6\u308A\u50B7\u304C\u3042\u308B\u3002"
+      region:
+        serializedVersion: 2
+        x: 0.61
+        y: 0.55
+        width: 0.16
+        height: 0.13
+    requiresDisassembly: 0
+    canDisassembleHere: 0
+    disassemblyRegion:
+      serializedVersion: 2
+      x: 0.3
+      y: 0.3
+      width: 0.4
+      height: 0.4
   - label: "\u80CC\u9762"
     sprite: {fileID: 21300000, guid: b0d95ad0ef7828d4baf0f7198fe96687, type: 3}
     spots:
@@ -36,7 +56,7 @@ MonoBehaviour:
   - label: "\u5185\u90E8"
     sprite: {fileID: 21300000, guid: b0d95ad0ef7828d4baf0f7198fe96687, type: 3}
     spots:
-    - evidenceId: stamp_01
+    - evidenceId: internal_01
       title: "\u5185\u90E8\u6A5F\u69CB\u306E\u78BA\u8A8D"
       note: "\u5185\u90E8\u306E\u90E8\u54C1\u30E1\u30FC\u30AB\u30FC\u306E\u523B\u5370\u304C\u78BA\u8A8D\u3067\u304D\u308B"
       region:
@@ -46,26 +66,6 @@ MonoBehaviour:
         width: 0.2
         height: 0.2
     requiresDisassembly: 1
-    canDisassembleHere: 0
-    disassemblyRegion:
-      serializedVersion: 2
-      x: 0.3
-      y: 0.3
-      width: 0.4
-      height: 0.4
-  - label: "\u6B63\u9762"
-    sprite: {fileID: 21300000, guid: 2167622ecafaf634f93950133b8fa8ca, type: 3}
-    spots:
-    - evidenceId: scratch_01
-      title: "\u8868\u9762\u306E\u50B7"
-      note: "\u7D30\u3044\u64E6\u308A\u50B7\u304C\u3042\u308B\u3002"
-      region:
-        serializedVersion: 2
-        x: 0.61
-        y: 0.55
-        width: 0.16
-        height: 0.13
-    requiresDisassembly: 0
     canDisassembleHere: 0
     disassemblyRegion:
       serializedVersion: 2
