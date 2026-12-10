@@ -57,8 +57,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: b0d95ad0ef7828d4baf0f7198fe96687, type: 3}
     spots:
     - evidenceId: internal_01
-      title: "\u5185\u90E8\u6A5F\u69CB\u306E\u78BA\u8A8D"
-      note: "\u5185\u90E8\u306E\u90E8\u54C1\u30E1\u30FC\u30AB\u30FC\u306E\u523B\u5370\u304C\u78BA\u8A8D\u3067\u304D\u308B"
+      title: "\u4FEE\u7406\u306E\u75D5\u8DE1"
+      note: "\u5185\u90E8\u306B\u4FEE\u7406\u696D\u8005\u306E\u4F5C\u696D\u8A18\u9332\u3068\u4EA4\u63DB\u3055\u308C\u305F\u90E8\u54C1\u304C\u78BA\u8A8D\u3067\u304D\u308B\u3002"
       region:
         serializedVersion: 2
         x: 0.4
