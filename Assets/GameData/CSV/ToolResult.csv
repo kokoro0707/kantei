@@ -1,0 +1,7 @@
+﻿ItemID,ToolID,EvidenceID,Title,Result
+I001,scale,weight_01,重量測定,125 g
+I002,scale,weight_01,重量測定,98 g
+I003,scale,weight_01,重量測定,180 g
+I001,material,material_01,素材分析,ステンレス鋼
+I002,material,material_01,素材分析,亜鉛合金（表面メッキ）
+I003,material,material_01,素材分析,アルミニウム合金
